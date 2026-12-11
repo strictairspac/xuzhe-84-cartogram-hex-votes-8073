@@ -1,10 +1,14 @@
 import type { Item, Parameters, Result } from '../core/types'
 import { honeycomb } from './layout'
 
-export function evaluate(items: Item[], parameters: Parameters): Result {
+export function evaluate(
+  items: Item[],
+  parameters: Parameters,
+  weightOf: (item: Item) => number = item => Math.max(0, Math.trunc(Number(item.values.visits))),
+): Result {
   const size = Math.trunc(Number(parameters.size))
   const minimum = Math.trunc(Number(parameters.minimum))
-  const inputs = items.map(item => ({ item, weight: Math.max(0, Math.trunc(Number(item.values.visits))) }))
+  const inputs = items.map(item => ({ item, weight: Math.max(0, Math.trunc(weightOf(item))) }))
   const total = inputs.reduce((sum, entry) => sum + entry.weight, 0)
   const allocations = inputs.map(({ item, weight }, order) => {
     const weighted = weight * size

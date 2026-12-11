@@ -3,11 +3,14 @@ import { computed } from 'vue'
 import { meta } from '../core/workspace'
 import { evaluate } from '../domain/analysis'
 import { scenarios } from '../domain/controls'
+import { adoptedCount } from '../core/sheets'
 import { useWorkspace } from '../store'
 import PlotPanel from '../components/PlotPanel.vue'
 
 const app = useWorkspace()
-const current = computed(() => app.state.runs[0]?.result ?? evaluate(app.state.items, scenarios[0].values))
+// 概览示例图同样只按「标明的采用数」计权重；已有演算时展示最近一次复核结果。
+const current = computed(() => app.state.runs[0]?.result
+  ?? evaluate(app.state.items, scenarios[0].values, item => adoptedCount(app.state.adoptions, item)))
 </script>
 
 <template>

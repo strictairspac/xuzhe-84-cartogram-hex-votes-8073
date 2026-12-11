@@ -6,8 +6,8 @@ import { useWorkspace, workspace } from './store'
 
 const app = useWorkspace()
 const error = ref('')
-function updateRole(event: Event) {
-  error.value = workspace.role((event.target as HTMLSelectElement).value as Role)
+async function updateRole(event: Event) {
+  error.value = await workspace.role((event.target as HTMLSelectElement).value as Role)
 }
 </script>
 
